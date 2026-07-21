@@ -1,0 +1,68 @@
+import { useState } from 'react';
+import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+
+import { ThemedText } from '@/components/themed-text';
+import { Radius } from '@/constants/theme';
+import { useThemeColor } from '@/hooks/use-theme-color';
+
+type FormInputProps = TextInputProps & { label: string; error?: string };
+
+export function FormInput({ label, error, style, onFocus, onBlur, ...rest }: FormInputProps) {
+  const color = useThemeColor({}, 'text');
+  const border = useThemeColor({}, 'border');
+  const card = useThemeColor({}, 'card');
+  const muted = useThemeColor({}, 'muted');
+  const danger = useThemeColor({}, 'danger');
+  const tint = useThemeColor({}, 'tint');
+
+  const [isFocused, setIsFocused] = useState(false);
+
+  const borderColor = error ? danger : isFocused ? tint : border;
+
+  return (
+    <View style={styles.container}>
+      <ThemedText style={[styles.label, { color: muted }]}>{label}</ThemedText>
+      <TextInput
+        placeholderTextColor={muted}
+        onFocus={(ev) => {
+          setIsFocused(true);
+          onFocus?.(ev);
+        }}
+        onBlur={(ev) => {
+          setIsFocused(false);
+          onBlur?.(ev);
+        }}
+        style={[
+          styles.input,
+          { color, borderColor, backgroundColor: card, borderWidth: isFocused || error ? 1.5 : 1 },
+          style,
+        ]}
+        {...rest}
+      />
+      {error ? (
+        <ThemedText style={[styles.error, { color: danger }]}>{error}</ThemedText>
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    gap: 7,
+  },
+  label: {
+    fontSize: 13,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 0.4,
+  },
+  input: {
+    borderRadius: Radius.md,
+    paddingHorizontal: 16,
+    paddingVertical: 13,
+    fontSize: 16,
+  },
+  error: {
+    fontSize: 13,
+  },
+});
