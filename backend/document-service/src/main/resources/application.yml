@@ -1,0 +1,36 @@
+server:
+  port: 8092
+
+spring:
+  application:
+    name: document-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:leximate}?currentSchema=document_service
+    username: ${DB_USER:leximate}
+    password: ${DB_PASSWORD:leximate}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: document_service
+  flyway:
+    schemas: document_service
+    default-schema: document_service
+    create-schemas: true
+    locations: classpath:db/migration
+
+jwt:
+  secret: ${JWT_SECRET:dev-only-insecure-secret-change-me-please-32bytes}
+
+groq:
+  api-key: ${GROQ_API_KEY:}
+  api-url: ${GROQ_API_URL:https://api.groq.com/openai/v1/chat/completions}
+  model: ${GROQ_MODEL:qwen/qwen3.6-27b}
+
+payment-service:
+  base-url: ${PAYMENT_SERVICE_URL:http://localhost:8093}
+
+leximate:
+  free-scans-per-month: ${FREE_SCANS_PER_MONTH:5}
