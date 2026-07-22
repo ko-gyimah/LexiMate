@@ -1,0 +1,25 @@
+package com.leximate.payment.paystack;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.util.Map;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public record PaystackWebhookEvent(String event, Data data) {
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Data(
+            String reference,
+            Customer customer,
+            Map<String, String> metadata
+    ) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Customer(
+            String email,
+            @JsonProperty("customer_code") String customerCode
+    ) {
+    }
+}
